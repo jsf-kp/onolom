@@ -1,0 +1,626 @@
+{
+ "site": {
+  "title": "ONO LOM",
+  "description": "Strategy for AI and deep tech companies in Europe. Positioning, narrative and go-to-market, led by Johanna Fabrin.",
+  "lang": "en"
+ },
+ "theme": {
+  "bg": "#FFFFFF",
+  "panel": "#F3F0EE",
+  "stage": "#F3F1ED",
+  "ink": "#151515",
+  "muted": "rgba(21,21,21,0.58)",
+  "rule": "rgba(21,21,21,0.14)",
+  "accent": "#FFDE38"
+ },
+ "letters": [
+  "O",
+  "N",
+  "O",
+  "L",
+  "O",
+  "M"
+ ],
+ "nav": [
+  {
+   "id": "intro",
+   "label": "Intro"
+  },
+  {
+   "id": "services",
+   "label": "Services"
+  },
+  {
+   "id": "about",
+   "label": "About"
+  },
+  {
+   "id": "cases",
+   "label": "Cases"
+  },
+  {
+   "id": "contact",
+   "label": "Contact"
+  }
+ ],
+ "intro": {
+  "tagline": [
+   "Make complex technology",
+   "impossible to ignore"
+  ],
+  "sub": "Positioning, narrative and go-to-market for AI, deep tech and the companies backing them. With a European lens on AI.",
+  "cta": [
+   {
+    "label": "Services",
+    "href": "#services"
+   },
+   {
+    "label": "Selected work",
+    "href": "#cases"
+   }
+  ]
+ },
+ "services": [
+  {
+   "title": "Positioning",
+   "body": "Find the one thing only you can say. Category, competitors and a position that holds up in front of buyers and investors."
+  },
+  {
+   "title": "Narrative and messaging",
+   "body": "Turn dense technology into a story people repeat. From the core proposition to the website, the deck and the product copy."
+  },
+  {
+   "title": "Go-to-market",
+   "body": "Connect the story to the pipeline. Launch plans, sales narratives and the assets that carry the brand to your customers."
+  },
+  {
+   "title": "Experience strategy",
+   "body": "Make the product feel like the brand. Journeys, interfaces and the moments customers actually move through."
+  },
+  {
+   "title": "Out of stealth",
+   "body": "Strategy, narrative and positioning for the moment you go public. A name, a story and a launch that are ready on day one."
+  },
+  {
+   "title": "AI in Europe",
+   "body": "Build AI that Europe trusts. How to make the AI Act, data sovereignty and trust part of your story, for companies building in Europe."
+  }
+ ],
+ "about": {
+  "title": "About",
+  "paragraphs": [
+   "ONO LOM is the independent strategy practice of Johanna Fabrin.",
+   "With 15+ years across strategy, policy and advanced technology, Johanna works with founders, investors and product teams in AI, data infrastructure, finance and energy, from naming and positioning to launch.",
+   "Before ONO LOM, she worked at Kontrapunkt, AKQA and SPACE10. Based in Copenhagen, working across Europe."
+  ],
+  "lists": [
+   {
+    "title": "Select past clients",
+    "items": [
+     "DSV",
+     "ING",
+     "EU Commission",
+     "DuckLabs",
+     "DFDS",
+     "GTT Marine",
+     "Paebbl",
+     "Elonroad",
+     "Eclipse Capital",
+     "Auger",
+     "Noetive",
+     "Porsche",
+     "LEGO",
+     "IKEA"
+    ]
+   },
+   {
+    "title": "Disciplines",
+    "items": [
+     "Positioning and category",
+     "Naming",
+     "Narrative, messaging and copy",
+     "Go-to-market and sales enablement",
+     "Experience and product strategy",
+     "Workshop design and facilitation"
+    ]
+   }
+  ],
+  "also": {
+   "before": "She is also building ",
+   "link": "21st Europe",
+   "href": "https://21st-europe.com",
+   "after": ", a new think tank envisioning ambitious and optimistic futures for Europe."
+  }
+ },
+ "casesIntro": {
+  "title": "Selected work",
+  "locked": {
+   "body": "This work is confidential. Enter the provided password to see it.",
+   "button": "Enter password",
+   "loginUrl": "/login.html",
+   "request": "No password? Write to johanna@onolom.com."
+  },
+  "unlocked": {
+   "name": "Johanna Fabrin",
+   "role": "Strategy Director",
+   "focus": "Brand, experience and digital strategy",
+   "experience": "Kontrapunkt, AKQA, SPACE10, ONO LOM",
+   "areas": [
+    {
+     "title": "Brand building",
+     "body": "A brand built to unfold. From the first name and position to the platform that grows with the company after launch to category ownership."
+    },
+    {
+     "title": "CX & research",
+     "body": "User journey mapping, quantitative telemetry, and behavior models."
+    },
+    {
+     "title": "Digital strategy",
+     "body": "E-commerce transformation, design systems alignment, and product roadmapping."
+    }
+   ],
+   "note": "Confidential. Please do not share or forward.",
+   "logNote": "Case views are logged for the portfolio owner.",
+   "cta": {
+    "label": "Contact for more case information",
+    "href": "#contact"
+   }
+  }
+ },
+ "contact": {
+  "title": "Contact",
+  "lead": "Building something hard to explain? Let's talk.",
+  "name": "ONO LOM",
+  "address": "2720 Copenhagen",
+  "label": "Inquiries and portfolio",
+  "email": "johanna@onolom.com",
+  "phone": "+45 31 75 63 93",
+  "linkedin": "https://www.linkedin.com/in/johannafabrin/"
+ },
+ "cases": [
+  {
+   "id": "duckdb",
+   "title": "DuckDB / DuckLabs",
+   "subtitle": "Positioning and brand architecture, through to acquisition by AWS",
+   "client": "DuckLabs",
+   "summary": "Strategic positioning in support of DuckLabs' acquisition strategy, including naming architecture, brand guidelines, messaging architecture, web IA and content strategy for DuckDB and DuckLabs, culminating in a successful acquisition by AWS.",
+   "tags": [
+    "Positioning",
+    "Naming architecture",
+    "Messaging",
+    "Web IA",
+    "Content strategy"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/duckdb-01.jpg",
+     "caption": "Website."
+    },
+    {
+     "src": "img/cases/duckdb-02.jpg",
+     "caption": "DuckLabs and AWS."
+    },
+    {
+     "src": "img/cases/duckdb-03.jpg",
+     "caption": "Support offering."
+    },
+    {
+     "src": "img/cases/duckdb-04.jpg",
+     "caption": "Brand mark."
+    },
+    {
+     "src": "img/cases/duckdb-05b.jpg",
+     "caption": "Logo lockup."
+    },
+    {
+     "src": "img/cases/duckdb-06b.jpg",
+     "caption": "Stacked logo."
+    }
+   ],
+   "cover": "img/cases/duckdb-02.jpg"
+  },
+  {
+   "id": "ing",
+   "title": "ING",
+   "subtitle": "Experience direction for global mobile banking",
+   "client": "ING",
+   "summary": "Experience direction and North Star for ING's global mobile banking app. Guided experience strategy across mobile, web, tablet and connected platforms, translating ING's refreshed brand identity into cohesive, customer-centred digital experiences at scale. Global release of the updated app is slated for early 2027.",
+   "tags": [
+    "Experience strategy",
+    "North Star",
+    "Mobile banking",
+    "Multi-platform"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/ing-01.jpg",
+     "caption": "Tablet."
+    },
+    {
+     "src": "img/cases/ing-02.jpg",
+     "caption": "Web."
+    },
+    {
+     "src": "img/cases/ing-03.jpg",
+     "caption": "Mobile."
+    },
+    {
+     "src": "img/cases/ing-04.jpg",
+     "caption": "Savings."
+    },
+    {
+     "src": "img/cases/ing-05.jpg",
+     "caption": "TV."
+    },
+    {
+     "src": "img/cases/ing-06.jpg",
+     "caption": "Watch."
+    }
+   ],
+   "cover": "img/cases/ing-01.jpg"
+  },
+  {
+   "id": "dsv",
+   "title": "DSV",
+   "subtitle": "CX strategy and marketing plan",
+   "client": "DSV",
+   "summary": "CX strategy and marketing plan for DSV, a global transport and logistics leader. Defined the customer experience vision, digital touchpoint strategy, campaign architecture and media budget allocation, driving visibility, affinity and conversion across enterprise and mid-market segments.",
+   "tags": [
+    "CX strategy",
+    "Digital touchpoints",
+    "Campaign architecture",
+    "Media planning"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/dsv-01.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/dsv-02b.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/dsv-03.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/dsv-04.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/dsv-06.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/dsv-07.jpg",
+     "caption": "Campaign rhythm."
+    },
+    {
+     "src": "img/cases/dsv-08b.jpg",
+     "caption": "Campaign types."
+    },
+    {
+     "src": "img/cases/dsv-09b.jpg",
+     "caption": "Media activities and budget allocation."
+    }
+   ],
+   "cover": "img/cases/dsv-01.jpg"
+  },
+  {
+   "id": "eclipse",
+   "title": "Eclipse Capital",
+   "subtitle": "Positioning, brand narrative and content development",
+   "client": "Eclipse Capital",
+   "summary": "Contributed as a strategist and copywriter to Eclipse Capital’s brand and digital presence, helping shape positioning, brand narrative and website copy. Translated the venture capital firm’s institutional credibility into a clear, distinctive story to inform its identity and digital experience.",
+   "tags": [
+    "Positioning",
+    "Brand narrative",
+    "Website copy"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/eclipse-01.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/eclipse-site-home.jpg",
+     "caption": "Website. Home."
+    },
+    {
+     "src": "img/cases/eclipse-site-companies.jpg",
+     "caption": "Website. Companies."
+    },
+    {
+     "src": "img/cases/eclipse5-01.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/eclipse5-02.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/eclipse5-03.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/eclipse5-04.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/eclipse5-05.jpg",
+     "caption": ""
+    }
+   ],
+   "cover": "img/cases/eclipse-cover.jpg"
+  },
+  {
+   "id": "auger",
+   "title": "Auger",
+   "subtitle": "From brand to market",
+   "client": "Auger",
+   "summary": "Led strategy and copywriting across Auger’s brand positioning, narrative and go-to-market, connecting the strategic foundations of its CVI with website and digital product copy, sales assets, launch communications and the keynote narrative.",
+   "tags": [
+    "Brand strategy",
+    "Narrative",
+    "Go-to-market",
+    "Sales enablement",
+    "Keynote narrative"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/augerk-01.jpg",
+     "caption": "Move while others meet."
+    },
+    {
+     "src": "img/cases/augerk-02.jpg",
+     "caption": "The big push."
+    },
+    {
+     "src": "img/cases/augerk-03.jpg",
+     "caption": "We built the operating model. Now we're replacing it."
+    },
+    {
+     "src": "img/cases/augerk-04.jpg",
+     "caption": "The coordination tax."
+    },
+    {
+     "src": "img/cases/augerk-05.jpg",
+     "caption": "You are the human API."
+    },
+    {
+     "src": "img/cases/augerk-06.jpg",
+     "caption": "The trade-off finally has somewhere to live."
+    },
+    {
+     "src": "img/cases/augerk-07.jpg",
+     "caption": "A clear view of cost to serve."
+    },
+    {
+     "src": "img/cases/augerk-08.jpg",
+     "caption": "A recommendation is not a result."
+    },
+    {
+     "src": "img/cases/augerk-09.jpg",
+     "caption": "The velocity of autonomy."
+    },
+    {
+     "src": "img/cases/augerk-10.jpg",
+     "caption": "The world runs on decisions almost nobody sees."
+    },
+    {
+     "src": "img/cases/augerk-11.jpg",
+     "caption": "The speed of consensus."
+    },
+    {
+     "src": "img/cases/augerk-12.jpg",
+     "caption": "The speed of autonomy."
+    }
+   ],
+   "cover": "img/cases/augerk-01.jpg"
+  },
+  {
+   "id": "noetive",
+   "title": "Noetive",
+   "subtitle": "Brand positioning and web development for going out of stealth",
+   "client": "Noetive",
+   "summary": "Led strategy and copywriting direction to the creation of Noetive, an AI-powered operational intelligence platform, from naming and positioning to brand narrative, website copy and go-to-market storytelling. Helped make complex technology clear, relevant and human, including building copy context for their AI agent copywriter.",
+   "tags": [
+    "Naming",
+    "Positioning",
+    "Website copy",
+    "AI"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/noetive-01.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/noetive-02.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/noetive-03.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/noetive-04.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/noetive-05.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/noetive-06.jpg",
+     "caption": ""
+    }
+   ],
+   "cover": "img/cases/noetive-03.jpg"
+  },
+  {
+   "id": "gtt",
+   "title": "GTT Marine",
+   "subtitle": "Relaunching maritime intelligence",
+   "client": "GTT Marine",
+   "summary": "Contributed brand strategy and copywriting for GTT Marine, a maritime intelligence company, helping shape positioning, narrative and messaging. Carried the brand story into guidelines and go-to-market assets, from billboard campaigns to digital product communications.",
+   "tags": [
+    "Brand strategy",
+    "Messaging",
+    "Campaigns"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/gtt-01.jpg",
+     "caption": "Business cards."
+    },
+    {
+     "src": "img/cases/gtt-02.jpg",
+     "caption": "Billboard."
+    },
+    {
+     "src": "img/cases/gtt-03.jpg",
+     "caption": "Posters."
+    },
+    {
+     "src": "img/cases/gtt-04.jpg",
+     "caption": "Posters."
+    },
+    {
+     "src": "img/cases/gtt-05.jpg",
+     "caption": "Vest."
+    },
+    {
+     "src": "img/cases/gtt-06.jpg",
+     "caption": "Billboard."
+    }
+   ],
+   "cover": "img/cases/gtt-02.jpg"
+  },
+  {
+   "id": "porsche",
+   "title": "Porsche",
+   "subtitle": "CX strategy for luxury EVs",
+   "client": "Porsche",
+   "summary": "Contributed to Porsche’s customer experience strategy, translating discovery research into ownership journey frameworks. Helped articulate customer pain points, personalisation gaps and experience inconsistencies, informing opportunities for more coherent engagement across the ownership lifecycle.",
+   "tags": [
+    "Customer experience",
+    "Research",
+    "Journey frameworks"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/porsche-01.jpg",
+     "caption": "AKQA x Porsche CX. Discovery wrap-up."
+    },
+    {
+     "src": "img/cases/porsche-02.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/porsche-03.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/porsche-04.jpg",
+     "caption": "Unmet expectations."
+    },
+    {
+     "src": "img/cases/porsche-05.jpg",
+     "caption": "Lack of personalisation."
+    },
+    {
+     "src": "img/cases/porsche-06.jpg",
+     "caption": "Experience inconsistencies."
+    }
+   ],
+   "cover": "img/cases/porsche-cover.jpg"
+  },
+  {
+   "id": "luxury",
+   "title": "Luxury CX",
+   "subtitle": "CX framework for premium brands",
+   "client": "",
+   "summary": "Strategic framework for luxury customer experience, mapping the emotional and functional touchpoints that differentiate premium brands. Research-driven insights translated into actionable service design principles, elevating consistency, personalisation and brand coherence across the customer lifecycle.",
+   "tags": [
+    "Customer experience",
+    "Research",
+    "Service design"
+   ],
+   "confidential": false,
+   "images": [
+    {
+     "src": "img/cases/luxury-03.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/luxury-04.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/luxury-05.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/luxury-06.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/luxury-07.jpg",
+     "caption": ""
+    },
+    {
+     "src": "img/cases/luxury-08.jpg",
+     "caption": ""
+    }
+   ],
+   "cover": "img/cases/luxury-06.jpg"
+  }
+ ],
+ "labels": {
+  "services": "Services",
+  "about": "About",
+  "cases": "Cases",
+  "contact": "Contact",
+  "case": "Case",
+  "more": "Swipe or use the arrows for more"
+ },
+ "motion": {
+  "seed": 421,
+  "defaults": {
+   "weight": 30,
+   "svary": 0,
+   "vary": 40,
+   "focus": 45,
+   "branches": 22,
+   "tin": 16,
+   "tout": 14,
+   "scatter": 30,
+   "life": 60,
+   "dof": 22
+  }
+ },
+ "portfolio": {
+  "label": "Portfolio",
+  "title": "The full portfolio",
+  "intro": "Strategy, positioning and experience work for technology companies, institutions and global brands.",
+  "index": "Jump to",
+  "back": "Back to the site",
+  "open": "View the full portfolio",
+  "end": "Want to talk through any of this work?",
+  "endCta": {
+   "label": "Get in touch",
+   "href": "#contact"
+  },
+  "top": "Back to top"
+ }
+}

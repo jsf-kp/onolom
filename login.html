@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ONO LOM · Selected work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F3F1ED;--ink:#151515;--mute:rgba(21,21,21,.58);--rule:rgba(21,21,21,.14);--acc:#FFDE38;
+ --pad:clamp(18px,2.4vw,29px);--fs:clamp(22px,2.5vw,40px);--serif:"Roboto Slab",Rockwell,Georgia,serif;--sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;display:grid;place-items:center;padding:calc(var(--pad) * 2 + var(--fs) * 1.2) var(--pad)}
+.fr{position:fixed;font:400 var(--fs)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;pointer-events:none}
+.t{top:var(--pad)}.b{bottom:var(--pad)}.l{left:var(--pad)}.r{right:var(--pad)}.c{left:50%;translate:-50% 0}
+main{width:min(420px,100%);display:flex;flex-direction:column;gap:22px}
+.lab{display:flex;align-items:center;gap:.6em;font:600 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.lab::before{content:"";width:8px;height:8px;background:var(--acc)}
+h1{font:300 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+p{margin:0;color:var(--mute)}
+form{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+label{font-size:13px;color:var(--mute)}
+input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);width:100%;margin-bottom:6px}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+button{font:500 15px/1 var(--sans);padding:15px 22px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;align-self:flex-start;margin-top:6px}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:14px;color:#8a3a1f;min-height:1.3em}
+a{color:inherit}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="fr t l">O</div><div class="fr t c">N</div><div class="fr t r">O</div>
+<div class="fr b l">L</div><div class="fr b c">O</div><div class="fr b r">M</div>
+<main>
+  <span class="lab">Selected work</span>
+  <h1>Enter the password</h1>
+  <p>The case work is confidential. Type your name and the password you were given.</p>
+  <form id="f">
+    <label for="name">Your name</label>
+    <input id="name" autocomplete="name" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit" id="go">See the work →</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <a class="back" href="/">← Back to ONO LOM</a>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>
