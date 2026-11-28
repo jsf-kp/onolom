@@ -27,6 +27,7 @@ const pwv = role => PW[role] ? hmac('pw:' + role + ':' + PW[role]).slice(0, 12) 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
 const ID_RE = /^[A-Za-z0-9_\-.:@+]{1,120}$/;
 const COLS = new Set(['views']);
+let dbReady = false; // sign-in and the view log wait for the database; the public site does not
 
 function readBody(req, limit = 64 * 1024) {
   return new Promise((resolve, reject) => {
@@ -46,7 +47,7 @@ function sessionCookie(uid, role) {
   return `onolom=${payload}.${hmac(payload)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${SECURE ? '; Secure' : ''}`;
 }
 async function currentUser(req) {
-  const c = cookies(req).onolom; if (!c) return null;
+  const c = cookies(req).onolom; if (!c || !dbReady) return null;
   const [payload, sig] = c.split('.');
   if (!payload || !sig) return null;
   const good = hmac(payload);
@@ -128,6 +129,7 @@ async function api(req, res, url, p) {
 async function auth(req, res, url) {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   if (url.pathname === '/auth/password' && req.method === 'POST') {
+    if (!dbReady) return json(res, 503, { error: 'Sign-in is starting up. Try again in a minute.' });
     const b = await readBody(req);
     if (limited('pw:' + ip, 10, 15 * 6e4)) return json(res, 429, { error: 'Too many attempts. Wait a few minutes and try again.' });
     const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 80);
@@ -158,7 +160,7 @@ const server = http.createServer(async (req, res) => {
   if (SECURE) res.setHeader('strict-transport-security', 'max-age=31536000');
   try {
     const url = new URL(req.url, 'http://x');
-    if (url.pathname === '/health') return json(res, 200, { ok: true });
+    if (url.pathname === '/health') return json(res, 200, { ok: true, db: dbReady });
     // one address for everyone: www.onolom.com and the cleverapps domain go to APP_URL
     if (CANONICAL && req.headers.host && req.headers.host !== CANONICAL && req.method === 'GET') {
       res.writeHead(301, { location: APP_URL.replace(/\/$/, '') + url.pathname + url.search }); return res.end();
@@ -177,7 +179,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-(async () => {
-  await store.init();
-  server.listen(PORT, () => console.log(`ONO LOM on ${APP_URL} (port ${PORT})`));
+// listen straight away, so the public site works even while the database is still starting
+server.listen(PORT, () => console.log(`ONO LOM on ${APP_URL} (port ${PORT})`));
+(async function connectStore(attempt = 1) {
+  try { await store.init(); dbReady = true; console.log('[store] database ready'); }
+  catch (e) {
+    console.error(`[store] database not reachable (attempt ${attempt}): ${e.code || e.message}. Retrying in 15 s.`);
+    setTimeout(() => connectStore(attempt + 1), 15000);
+  }
 })();
