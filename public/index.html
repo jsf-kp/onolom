@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONO LOM</title>
+<meta name="description" content="Strategy consulting and strategic expertise within innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE: calm, precise, quietly confident. A strategy deck as a website.
+IDEA: a strategy document you can walk through: white pages, warm grey cards, a slab serif for the thinking.
+PICTURE: the Lymph Transit particles as rows of code, typed in and erased across the intro, framed by the six ONO LOM letters.
+COLOUR and TYPE: white and warm grey, near-black ink, ONO LOM yellow only as accent. Roboto Slab 300 + Inter.
+LAYOUT: fixed frame and left index; label, serif heading, then cards or text in a wide right-hand field.
+*/
+:root{color-scheme:light;--bg:#fff;--panel:#F3F0EE;--stage:#F3F1ED;--ink:#151515;--mute:rgba(21,21,21,.58);--rule:rgba(21,21,21,.14);--acc:#FFDE38;
+ --pad:clamp(18px,2.4vw,29px);--nav:calc(var(--pad) + 9.5rem);--col:54vw;--ease:cubic-bezier(.7,0,.2,1);
+ --fs:clamp(22px,2.5vw,40px);--safe:calc(var(--pad) + 1.2 * var(--fs) + 16px);--serif:"Roboto Slab",Rockwell,Georgia,serif;--sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,figure{margin:0;font-weight:400}
+ul{list-style:none;padding:0}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.lab{display:flex;align-items:center;gap:.6em;font:600 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.lab::before{content:"";width:8px;height:8px;background:var(--acc);flex:none}
+
+/* frame */
+.fr{position:fixed;z-index:60;pointer-events:none;font:400 var(--fs)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;transition:transform 1.7s var(--ease)}
+.fr.t{top:var(--pad)}.fr.b{bottom:var(--pad)}
+.fr.l{left:var(--pad);transform-origin:0 0}.fr.c{left:50%;translate:-50% 0;transform-origin:50% 0}.fr.r{right:var(--pad);transform-origin:100% 0}
+.fr.b.l{transform-origin:0 100%}.fr.b.c{transform-origin:50% 100%}.fr.b.r{transform-origin:100% 100%}
+.pre .fr{transform:scale(2.6)}
+/* bands under the letters: content scrolls away beneath them instead of running into the letters */
+.band{position:fixed;left:0;right:0;height:var(--safe);z-index:56;pointer-events:none;background:var(--stage);transition:background .4s}
+.band.top{top:0}.band.bot{bottom:0}
+.past-t .band.top,.past-b .band.bot{background:var(--bg)}
+.fr:nth-child(2),.fr:nth-child(5){transition-delay:.08s}.fr:nth-child(3),.fr:nth-child(6){transition-delay:.16s}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1s ease .15s,transform 1s var(--ease) .15s}
+.in #intro .fade,.fade.in{opacity:1;transform:none}
+
+/* index */
+nav.ix{position:fixed;z-index:55;left:var(--pad);top:44vh;display:grid;gap:2px;font:400 18px/1.25 var(--sans)}
+nav.ix a{position:relative;transition:padding .5s var(--ease)}
+nav.ix a::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;background:var(--acc);transform:scale(0);transition:transform .4s var(--ease)}
+nav.ix a.on{padding-left:1.6em}
+nav.ix a.on::before{transform:none}
+
+/* intro + motion */
+#intro{position:relative;height:100vh;min-height:560px;background:var(--stage);overflow:hidden}
+/* the network fills the whole intro, drawn 20% lighter */
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:.8}
+#stage canvas:active{cursor:grabbing}
+/* headline, sub line and buttons stack in one column, so they can never overlap however the headline wraps */
+.hero-copy{position:absolute;z-index:2;top:44vh;left:var(--col);right:var(--pad);display:flex;flex-direction:column;align-items:flex-end;gap:22px;pointer-events:none}
+.hero-copy .cta{pointer-events:auto}
+.tag{margin-top:-.16em;text-align:right;font-size:clamp(28px,4.2vw,62px);line-height:1.04;text-wrap:balance;pointer-events:none}
+.nogl #stage{display:none!important}
+
+/* sections */
+#intro .sub{max-width:30em;text-align:right;color:var(--mute);font-size:17px;pointer-events:none}
+#intro .cta{display:flex;margin-top:6px;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.6);font-weight:500;font-size:15px;transition:background .25s}
+.pill:hover{background:var(--acc)}
+section.s{padding:clamp(96px,16vh,180px) var(--pad) 0 var(--nav)}
+.wrap{max-width:1240px}
+.hd{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+.hd h2{font-size:clamp(30px,3.4vw,50px);line-height:1.08;text-wrap:balance;max-width:20em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border-radius:4px;padding:clamp(18px,1.8vw,26px);min-height:clamp(220px,19vw,300px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;transition:background .35s}
+.card:hover{background:#EDE8E4}
+.card h3{font-size:clamp(20px,1.7vw,24px);line-height:1.15}
+.card p{font-size:15px;line-height:1.5;color:var(--mute)}
+.lead{font-size:clamp(24px,2.5vw,36px);line-height:1.22;max-width:24em;text-wrap:pretty}
+.body{max-width:38em;color:var(--mute);margin-top:1.4em}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:14px;margin-top:clamp(48px,7vw,96px)}
+.lists h3{margin-bottom:14px}
+.lists li{border-top:1px solid var(--rule);padding:9px 0;font-size:15px}
+.lists li:last-child{border-bottom:1px solid var(--rule)}
+
+/* cases */
+.who{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(28px,4vw,44px);font-size:14px;line-height:1.45}
+.who b{display:block;font-weight:500;margin-bottom:4px;color:var(--ink)}
+.who span{color:var(--mute)}
+.who .me{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.2}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cl a{display:block;background:var(--panel);border-radius:4px;overflow:hidden;height:100%}
+.cl .im{aspect-ratio:16/9;overflow:hidden;background:var(--panel)}
+.cl img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+.cl a:hover img{transform:scale(1.035)}
+.cl .tx{padding:16px 18px 20px;display:grid;gap:6px}
+.cl h3{font-size:22px;line-height:1.15}
+.cl .sub{font-size:14px;color:var(--mute)}
+.chip{justify-self:start;font:600 10px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;background:var(--acc);padding:5px 7px;border-radius:2px}
+.lock{background:var(--panel);border-radius:4px;padding:clamp(24px,4vw,56px);max-width:860px}
+.lock p{max-width:32em}
+.lock .btn{margin:24px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:0 20px;border-radius:999px;background:var(--acc);font-weight:500;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff}
+.small{font-size:13px;line-height:1.45;color:var(--mute)}
+.own{margin-top:36px;font-size:13px;line-height:1.45;max-width:760px}
+.own table{width:100%;border-collapse:collapse;margin-top:10px}
+.own td{border-top:1px solid var(--rule);padding:8px 12px 8px 0;vertical-align:top}
+.own td:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
+.link{text-decoration:underline;text-underline-offset:3px}
+
+/* contact */
+#contact{padding-bottom:clamp(120px,22vh,220px)}
+.big{font-size:clamp(30px,4.4vw,66px);line-height:1.05;display:inline-block;background:linear-gradient(var(--acc),var(--acc)) 0 92%/0 .14em no-repeat;transition:background-size .6s var(--ease)}
+.big:hover{background-size:100% .14em}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px);font-size:15px}
+.cgrid p{border-top:1px solid var(--rule);padding-top:10px}
+.cgrid a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+
+/* case sheet */
+.sheet{position:fixed;inset:0;z-index:58;background:var(--bg);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.sheet.on{opacity:1;visibility:visible;transition:opacity .45s}
+.ss{position:absolute;left:0;right:0;top:var(--safe);bottom:var(--safe);overflow-y:auto;overscroll-behavior:contain}
+.sh{padding:8px var(--pad) 64px calc(var(--pad) + 3vw);max-width:1340px;margin:0 auto;transform:translateY(24px);transition:transform .7s var(--ease)}
+.sheet.on .sh{transform:none}
+.back{display:inline-flex;min-height:44px;align-items:center;gap:.4em;font-size:15px;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.shd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin:28px 0 clamp(28px,4vw,48px)}
+.shd h2{font-size:clamp(36px,5vw,76px);line-height:1;margin-top:14px;text-wrap:balance}
+.shd .sub{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.8vw,26px);color:var(--mute);margin-top:8px}
+.shd .sum{font-size:17px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags span{font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid button{display:block;width:100%;background:var(--panel);cursor:zoom-in;border-radius:3px;overflow:hidden}
+.grid img{display:block;width:100%;height:auto}
+.grid figcaption{font-size:13px;line-height:1.4;color:var(--mute);padding-top:8px;min-height:1.4em}
+/* case galleries: nine-tile mosaics, one large image with five small ones around it, alternating sides */
+.gal{display:grid;gap:12px}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:12px}
+.nine .big{grid-column:1/span 2;grid-row:1/span 2}
+.nine.R .big{grid-column:2/span 2}
+.gal figure{margin:0;position:relative;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s var(--ease)}
+.gal figure.in{opacity:1;transform:none}
+.gal button{display:block;width:100%;height:100%;background:var(--panel);border-radius:3px;overflow:hidden;cursor:zoom-in}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform 1.2s var(--ease)}
+.gal .big button{position:relative}
+.gal .big img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.gal button:hover img{transform:scale(1.025)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;font-size:12px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));border-radius:0 0 3px 3px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.gal figure:hover figcaption,.gal button:focus-visible+figcaption{opacity:1;transform:none}
+.gal figcaption:empty{display:none}
+/* full portfolio: every case in one long, calm read */
+.pf-hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin:28px 0 26px}
+.pf-hd h2{font-size:clamp(38px,5.4vw,80px);line-height:1;margin-top:14px;text-wrap:balance}
+.pf-hd .intro{font-size:17px;line-height:1.55}
+.pf-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px;font-size:14px;line-height:1.45}
+.pf-areas b{display:block;font-weight:500;margin-bottom:4px}
+.pf-areas span{color:var(--mute)}
+.pf-ix{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--rule);margin-bottom:8px}
+.pf-ix span{font:600 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.pf-ix button{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;font-size:13px;transition:background .25s,border-color .25s}
+.pf-ix button:hover,.pf-ix button.on{background:var(--acc);border-color:var(--acc)}
+.pf-case{padding:clamp(48px,7vw,96px) 0 8px;border-bottom:1px solid var(--rule);scroll-margin-top:64px}
+.pf-case .shd{margin-top:0}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pf-grid button{display:block;width:100%;background:var(--panel);cursor:zoom-in;border-radius:3px;overflow:hidden}
+.pf-grid img{display:block;width:100%;height:auto;transition:opacity .3s}
+.pf-grid button:hover img{opacity:.88}
+.pf-grid figcaption{font-size:12px;line-height:1.4;color:var(--mute);padding:6px 0 10px;min-height:1.2em}
+.pf-end{padding:clamp(56px,8vw,110px) 0 20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.pf-end p{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:22em}
+.pf-open{margin:22px 12px 0 0}
+.pn{display:flex;justify-content:space-between;gap:1em;margin-top:64px;border-top:1px solid var(--rule);padding-top:8px}
+.pn a{min-height:44px;display:inline-flex;align-items:center;font-family:var(--serif);font-weight:300;font-size:20px}
+.pn a:hover{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(14,14,14,.96);display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 16px 16px}
+.lb img{max-width:min(1400px,100%);max-height:calc(100vh - 120px);object-fit:contain}
+.lb p{color:#cfcfcf;font-size:13px;min-height:2em;padding-top:.6em}
+.lb button{position:absolute;color:#fff;min-width:44px;min-height:44px;font-size:22px}
+.lb .x{top:10px;right:14px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+
+@media (max-width:1100px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:repeat(3,minmax(0,1fr))}.who .me{grid-column:1/-1}}
+@media (max-width:900px){
+ .pf-hd,.pf-areas{grid-template-columns:1fr}
+ .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #intro .sub{display:none}
+ :root{--col:calc(var(--pad) + 7rem);--nav:calc(var(--pad) + 7rem)}
+ nav.ix{font-size:16px}
+ .lists,.cgrid{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shd{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+ .nine{grid-template-columns:1fr}
+ .nine .big,.nine.R .big{grid-column:auto;grid-row:auto}
+ .gal .big img{position:static;aspect-ratio:16/9;height:auto}
+ .pf-grid{grid-template-columns:1fr}
+ .cards,.cl,.grid,.who{grid-template-columns:1fr}
+ .card{min-height:0;padding-top:64px}
+ /* phones: the index moves into the bottom band as one row, so text gets the full width and nothing sits under the menu */
+ :root{--nav:var(--pad);--col:var(--pad)}
+ nav.ix{z-index:57;top:auto;left:0;right:0;bottom:calc(var(--pad) + 1.2 * var(--fs) + 10px);display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:14px;padding:0 var(--pad)}
+ nav.ix a{min-height:28px;display:inline-flex;align-items:center}
+ nav.ix a.on{padding-left:15px}
+ nav.ix a::before{top:50%;margin-top:-4px;width:8px;height:8px}
+ .band.bot{height:calc(var(--safe) + 34px)}
+ .hero-copy{top:30vh;gap:16px}
+ #intro .sub{display:block;font-size:15px}
+ section.s{padding-top:80px}
+ .big{overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){*,.fr{transition:none!important}.pre .fr{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="pre">
+<div class="band top" aria-hidden="true"></div><div class="band bot" aria-hidden="true"></div>
+<div id="frame" aria-hidden="true"></div>
+<nav class="ix" id="ix" aria-label="Sections"></nav>
+<main id="main">
+ <section id="intro" aria-label="Intro">
+  <div id="stage" aria-label="Rows of code typed in particles"></div>
+  <div class="hero-copy">
+   <h1 class="tag serif fade" id="tagline"></h1>
+   <p class="sub fade" id="sub"></p>
+   <div class="cta fade" id="cta"></div>
+  </div>
+ </section>
+ <section class="s" id="services" aria-label="Services"></section>
+ <section class="s" id="about" aria-label="About"></section>
+ <section class="s" id="cases" aria-label="Cases"></section>
+ <section class="s" id="contact" aria-label="Contact"></section>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Case"><div class="ss" id="ss" tabindex="-1" style="outline:none"><div class="sh" id="sh"></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image">
+ <img id="lbi" alt=""><p id="lbc"></p>
+ <button class="x" id="lbx" aria-label="Close">✕</button><button class="pv" id="lbp" aria-label="Previous image">←</button><button class="nx" id="lbn" aria-label="Next image">→</button>
+</div>
+<script src="/vendor/three.min.js"></script>
+<script src="/claude-shim.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^(https:\/\/|\/|#|img\/|mailto:|tel:)/.test(String(u || '')) ? String(u) : '#';
+const lab = t => `<p class="lab">${esc(t)}</p>`;
+let C = null, cases = [], unlocked = false, previewLocked = false, owner = false;
+let db = null, user = null, myId = null, myViews = null, writing = Promise.resolve();
+let lbList = [], lbIdx = 0;
+
+fetch('content.json', { credentials: 'same-origin', cache: 'no-cache' })
+ .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+ .then(d => { C = d; render(); start(); })
+ .catch(() => { document.body.classList.remove('pre'); $('tagline').textContent = 'The content could not load. Refresh the page to try again.'; $('tagline').classList.add('in'); });
+
+function render() {
+ const t = C.theme || {}, rs = document.documentElement.style;
+ for (const [k, v] of Object.entries({ bg: '--bg', panel: '--panel', stage: '--stage', ink: '--ink', muted: '--mute', rule: '--rule', accent: '--acc' })) if (t[k]) rs.setProperty(v, t[k]);
+ if (C.site) { document.title = C.site.title || document.title; document.documentElement.lang = C.site.lang || 'en'; }
+ const L = C.labels || {};
+ const pos = ['t l','t c','t r','b l','b c','b r'];
+ $('frame').innerHTML = (C.letters || []).slice(0, 6).map((l, i) => `<div class="fr ${pos[i]}">${esc(l)}</div>`).join('');
+ $('tagline').innerHTML = (C.intro?.tagline || []).map(esc).join('<br>');
+ $('sub').textContent = C.intro?.sub || '';
+ $('cta').innerHTML = (C.intro?.cta || []).map(c => `<a class="pill" href="${esc(safeUrl(c.href))}">${esc(c.label)} <span aria-hidden="true">→</span></a>`).join('');
+ cases = Array.isArray(C.cases) ? C.cases : [];
+ unlocked = cases.length > 0 && !previewLocked;
+ $('ix').innerHTML = (C.nav || []).map(n => `<a href="#${esc(n.id)}" data-s="${esc(n.id)}">${esc(n.label)}</a>`).join('');
+ $('services').innerHTML = `<div class="wrap"><div class="hd fade">${lab(L.services)}</div>
+  <div class="cards">${(C.services || []).map(s => `<article class="card fade"><h3 class="serif">${esc(s.title)}</h3><p>${esc(s.body)}</p></article>`).join('')}</div></div>`;
+ const a = C.about || {}, ps = a.paragraphs || [];
+ $('about').innerHTML = `<div class="wrap"><div class="hd fade">${lab(a.title)}</div>
+  <p class="lead serif fade">${esc(ps[0])}</p>${ps.slice(1).map((p, i, arr) => `<p class="body fade">${esc(p)}${i === arr.length - 1 && a.also ? ' ' + esc(a.also.before) + `<a href="${esc(safeUrl(a.also.href))}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">${esc(a.also.link)}</a>` + esc(a.also.after) : ''}</p>`).join('')}
+  <div class="lists">${(a.lists || []).map(l => `<div class="fade">${lab(l.title)}<ul style="margin-top:14px">${l.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+ renderCases();
+ const c = C.contact || {}, tel = String(c.phone || '').replace(/[^+\d]/g, '');
+ $('contact').innerHTML = `<div class="wrap"><div class="hd fade">${lab(c.title || L.contact)}</div>
+  <p class="lead serif fade" style="margin-bottom:28px">${esc(c.lead)}</p>
+  <p class="fade small" style="margin-bottom:10px">${esc(c.label)}</p>
+  <a class="big serif fade" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+  <div class="cgrid fade"><p>${esc(c.name)}<br>${esc(c.address)}</p><p><a href="tel:${esc(tel)}">${esc(c.phone)}</a></p><p><a href="${esc(safeUrl(c.linkedin))}" target="_blank" rel="noopener">LinkedIn</a></p></div></div>`;
+}
+
+function renderCases() {
+ const ci = C.casesIntro || {}, L = C.labels || {};
+ const el = $('cases');
+ if (!unlocked) {
+  const K = ci.locked || {};
+  el.innerHTML = `<div class="wrap"><div class="hd fade in">${lab(L.cases || ci.title)}<h2 class="serif">${esc(ci.title)}</h2></div>
+   <div class="lock fade in"><p>${esc(K.body)}</p><a class="btn" href="${esc(safeUrl(K.loginUrl))}">${esc(K.button)} <span aria-hidden="true">→</span></a><p class="small">${esc(K.request)}</p>
+   ${previewLocked ? '<p class="small" style="margin-top:18px"><button class="link" id="unprev">Back to the unlocked view</button></p>' : ''}</div></div>`;
+  $('unprev')?.addEventListener('click', () => { previewLocked = false; unlocked = cases.length > 0; renderCases(); });
+  return;
+ }
+ const U = ci.unlocked || {};
+ el.innerHTML = `<div class="wrap"><div class="hd fade in">${lab(L.cases || ci.title)}<h2 class="serif">${esc(ci.title)}</h2></div>
+  <div class="who fade in"><p class="me">${esc(U.name)}<br><span>${esc(U.role)}. ${esc(U.focus)}</span></p>${(U.areas || []).map(x => `<p><b>${esc(x.title)}</b><span>${esc(x.body)}</span></p>`).join('')}</div>
+  <ul class="cl">${cases.map(k => `<li class="fade in"><a href="#case-${esc(k.id)}"><div class="im"><img src="${esc(safeUrl(k.cover || k.images?.[0]?.src))}" alt="" loading="lazy"></div><div class="tx"><h3 class="serif">${esc(k.title)}</h3><p class="sub">${esc(k.subtitle)}</p></div></a></li>`).join('')}</ul>
+  <div style="margin-top:6px">${C.portfolio ? `<a class="btn pf-open" href="#portfolio">${esc(C.portfolio.open)} <span aria-hidden="true">→</span></a>` : ''}${U.cta ? `<a class="pill" style="margin-top:22px" href="${esc(safeUrl(U.cta.href))}">${esc(U.cta.label)} <span aria-hidden="true">→</span></a>` : ''}</div>
+  <div class="own" id="own" hidden></div></div>`;
+ if (owner) renderOwner();
+}
+
+/* case sheet */
+function openCase(id) {
+ $('ss').onscroll = null;
+ const i = cases.findIndex(k => k.id === id);
+ if (!unlocked || i < 0) { closeCase(); return; }
+ const k = cases[i], prev = cases[(i - 1 + cases.length) % cases.length], next = cases[(i + 1) % cases.length];
+ lbList = k.images || [];
+ $('sh').innerHTML = `<a class="back" href="#cases">← ${esc(C.casesIntro?.title || 'Cases')}</a>
+  <div class="shd"><div>${lab(C.labels?.case || 'Case')}<h2 class="serif">${esc(k.title)}</h2><p class="sub">${esc(k.subtitle)}</p></div>
+  <div><p class="sum">${esc(k.summary)}</p><div class="tags">${(k.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></div>
+  ${gallery(lbList, k.id)}
+  <div class="pn"><a href="#case-${esc(prev.id)}">← ${esc(prev.title)}</a><a href="#case-${esc(next.id)}">${esc(next.title)} →</a></div>`;
+ bindGallery();
+ $('sheet').classList.add('on'); $('ss').scrollTop = 0; document.body.style.overflow = 'hidden';
+ setTimeout(() => $('ss').focus({ preventScroll: true }), 60);
+ Motion.visible(false);
+ logView(k.id);
+}
+// lays a case's images out as nine-tile mosaics: a large image with up to five small ones, the large one switching sides
+function gallery(list, id) {
+ const t = cases.find(k => k.id === id)?.title || '';
+ const fig = (j, cls) => { const m = list[j]; return `<figure class="${cls}"><button data-case="${esc(id)}" data-j="${j}" aria-label="Open ${esc(t)} image ${j + 1} of ${list.length}"><img src="${esc(safeUrl(m.src))}" alt="${esc(m.caption || t + ', image ' + (j + 1))}" loading="lazy" width="1600" height="900"></button><figcaption>${esc(m.caption)}</figcaption></figure>`; };
+ const blocks = []; let i = 0, side = 0;
+ while (i < list.length) {
+  const n = Math.min(6, list.length - i), items = [];
+  for (let j = 0; j < n; j++) items.push(fig(i + j, j === 0 && n >= 3 ? 'big' : 'sm'));
+  blocks.push(`<div class="nine ${side++ % 2 ? 'R' : 'L'}">${items.join('')}</div>`);
+  i += n;
+ }
+ return `<div class="gal">${blocks.join('')}</div>`;
+}
+function bindGallery() {
+ $('sh').querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => { lbList = cases.find(k => k.id === b.dataset.case)?.images || []; openLb(+b.dataset.j); }));
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: $('ss'), rootMargin: '0px 0px -6% 0px' });
+ $('sh').querySelectorAll('.gal figure').forEach(f => io.observe(f));
+}
+function openPortfolio() {
+ if (!unlocked || !C.portfolio) { closeCase(); return; }
+ const P = C.portfolio, U = C.casesIntro?.unlocked || {};
+ $('sh').innerHTML = `<a class="back" href="#cases">← ${esc(P.back)}</a>
+  <div class="pf-hd"><div>${lab(P.label)}<h2 class="serif">${esc(P.title)}</h2></div><p class="intro">${esc(U.name)}, ${esc(U.role)}.<br><span style="color:var(--mute)">${esc(P.intro)}</span></p></div>
+  <div class="pf-areas">${(U.areas || []).map(x => `<p><b>${esc(x.title)}</b><span>${esc(x.body)}</span></p>`).join('')}</div>
+  <nav class="pf-ix" aria-label="Cases"><span>${esc(P.index)}</span>${cases.map(k => `<button data-go="${esc(k.id)}">${esc(k.title)}</button>`).join('')}</nav>
+  ${cases.map(k => `<section class="pf-case" id="pf-${esc(k.id)}" aria-label="${esc(k.title)}">
+   <div class="shd"><div>${lab(k.client || C.labels?.case || 'Case')}<h2 class="serif">${esc(k.title)}</h2><p class="sub">${esc(k.subtitle)}</p></div>
+   <div><p class="sum">${esc(k.summary)}</p><div class="tags">${(k.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></div>
+   ${gallery(k.images || [], k.id)}
+  </section>`).join('')}
+  <div class="pf-end"><p>${esc(P.end)}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${P.endCta ? `<a class="btn" href="${esc(safeUrl(P.endCta.href))}">${esc(P.endCta.label)} <span aria-hidden="true">→</span></a>` : ''}<button class="pill" id="pf-top">${esc(P.top)} ↑</button></div></div>`;
+ const ss = $('ss');
+ bindGallery();
+ $('sh').querySelectorAll('.pf-ix button').forEach(b => b.addEventListener('click', () => { const t = $('pf-' + b.dataset.go); if (t) ss.scrollTo({ top: t.offsetTop - 56, behavior: 'smooth' }); }));
+ $('pf-top').addEventListener('click', () => ss.scrollTo({ top: 0, behavior: 'smooth' }));
+ // the index marks the case being read
+ const secs = [...$('sh').querySelectorAll('.pf-case')], btns = [...$('sh').querySelectorAll('.pf-ix button')];
+ ss.onscroll = () => { let cur = null; for (const x of secs) if (x.getBoundingClientRect().top < innerHeight * 0.45) cur = x.id.slice(3); btns.forEach(b => b.classList.toggle('on', b.dataset.go === cur)); };
+ $('sheet').classList.add('on'); ss.scrollTop = 0; document.body.style.overflow = 'hidden';
+ setTimeout(() => ss.focus({ preventScroll: true }), 60);
+ Motion.visible(false);
+ logView('portfolio');
+}
+function closeCase() { $('ss').onscroll = null; const was = $('sheet').classList.contains('on'); $('sheet').classList.remove('on'); document.body.style.overflow = ''; closeLb(); if (was) Motion.visible(true); }
+function openLb(j) { lbIdx = j; showLb(); $('lb').hidden = false; $('lbx').focus(); }
+function showLb() { const m = lbList[lbIdx]; if (!m) return; $('lbi').src = safeUrl(m.src); $('lbi').alt = m.caption || ''; $('lbc').textContent = (m.caption ? m.caption + '  ' : '') + (lbIdx + 1) + ' / ' + lbList.length; }
+function stepLb(d) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); }
+function closeLb() { $('lb').hidden = true; }
+$('lbx').addEventListener('click', closeLb);
+$('lbp').addEventListener('click', () => stepLb(-1));
+$('lbn').addEventListener('click', () => stepLb(1));
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); });
+document.addEventListener('keydown', e => {
+ if (!$('lb').hidden) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') stepLb(-1); if (e.key === 'ArrowRight') stepLb(1); return; }
+ if (e.key === 'Escape' && $('sheet').classList.contains('on')) location.hash = 'cases';
+});
+function route() {
+ const h = decodeURIComponent(location.hash.slice(1));
+ if (h.startsWith('case-')) return openCase(h.slice(5));
+ if (h === 'portfolio') return openPortfolio();
+ const wasOpen = $('sheet').classList.contains('on');
+ closeCase();
+ if (wasOpen && h) document.getElementById(h)?.scrollIntoView({ behavior: 'instant' });
+}
+addEventListener('hashchange', route);
+
+/* page motion: frame landing, active index, reveal */
+function start() {
+ requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.remove('pre'); document.body.classList.add('in'); }));
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+ document.querySelectorAll('section.s .fade').forEach(el => io.observe(el));
+ const secs = [...document.querySelectorAll('main section')];
+ const onScroll = () => {
+  let cur = secs[0].id;
+  for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.5) cur = s.id;
+  document.querySelectorAll('#ix a').forEach(a => a.classList.toggle('on', a.dataset.s === cur));
+  const ib = $('intro').getBoundingClientRect().bottom, sf = parseFloat(getComputedStyle(document.querySelector('.band')).height) || 80;
+  document.body.classList.toggle('past-t', ib < sf); document.body.classList.toggle('past-b', ib < innerHeight - sf);
+ };
+ addEventListener('scroll', onScroll, { passive: true });
+ onScroll();
+ Motion.init($('stage'), C.motion || {});
+ route();
+ if (unlocked) connect();
+}
+
+/* user + db: who is viewing, and a log of case views for the owner */
+async function connect() {
+ if (!window.claude || !window.claude.use) return;
+ try {
+  [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  if (!user) return;
+  owner = !!((await user.isOwner()) || (await user.canEdit()));
+  myId = await user.id().catch(() => null);
+  if (owner) renderOwner();
+  if (db && myId && !owner) {
+   const snap = await db.doc('views/' + myId).get().catch(() => null);
+   myViews = snap && snap.exists ? snap.data() : { cases: {} };
+   const h = location.hash.slice(1); if (h.startsWith('case-')) logView(h.slice(5)); if (h === 'portfolio') logView('portfolio');
+  }
+ } catch (_) { /* the site works without them */ }
+}
+function logView(id) {
+ if (!db || !myId || owner || !myViews) return;
+ const now = Date.now(), cur = myViews.cases?.[id] || { n: 0 };
+ myViews = { ...myViews, cases: { ...(myViews.cases || {}), [id]: { n: (cur.n || 0) + 1, last: now } }, last: now };
+ const data = myViews;
+ writing = writing.then(() => db.doc('views/' + myId).set(data)).catch(() => {});
+}
+let ownUnsub = null, ownRows = [];
+function renderOwner() {
+ const box = $('own'); if (!box) return;
+ box.hidden = false;
+ box.innerHTML = `${lab('Owner view')}<p style="margin-top:10px"><button class="link" id="prev">Preview as a visitor without the password</button></p><p style="margin-top:14px">Who has opened the cases</p><table><tbody id="ownb"><tr><td>Loading…</td><td></td></tr></tbody></table>`;
+ $('prev').addEventListener('click', () => { previewLocked = true; unlocked = false; renderCases(); $('cases').scrollIntoView(); });
+ if (!db) { $('ownb').innerHTML = '<tr><td>The view log is not available here.</td><td></td></tr>'; return; }
+ drawOwner();
+ if (ownUnsub) return;
+ const timer = setTimeout(() => { if (!ownRows.length) drawOwner(true); }, 10000);
+ try { ownUnsub = db.collection('views').onSnapshot(s => { clearTimeout(timer); ownRows = s.docs.map(d => ({ id: d.id, ...(d.data() || {}) })); drawOwner(true); }, () => { clearTimeout(timer); drawOwner(true); }); }
+ catch (_) { drawOwner(true); }
+}
+async function drawOwner(done) {
+ const tb = $('ownb'); if (!tb) return;
+ if (!ownRows.length) { tb.innerHTML = `<tr><td>${done ? 'No visits yet.' : 'Loading…'}</td><td></td></tr>`; return; }
+ const rows = [...ownRows].sort((a, b) => (b.last || 0) - (a.last || 0));
+ let ps = {}; try { ps = await user.profiles(rows.map(r => r.id)); } catch (_) {}
+ const title = id => id === 'portfolio' ? (C.portfolio?.title || 'Full portfolio') : (cases.find(k => k.id === id)?.title || id);
+ const fmt = t => t ? new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+ if (!$('ownb')) return;
+ $('ownb').innerHTML = rows.map(r => `<tr><td>${esc(ps[r.id]?.name || 'Someone')}<br><span style="color:var(--mute)">${esc(Object.entries(r.cases || {}).sort((a, b) => (b[1].last || 0) - (a[1].last || 0)).map(([id, v]) => title(id) + (v.n > 1 ? ' ×' + v.n : '')).join(', '))}</span></td><td>${esc(fmt(r.last))}</td></tr>`).join('');
+}
+
+/* ---------- Lymph Transit: the intro background, running on a loop ---------- */
+var Motion = (() => {
+ let api = { init() { document.body.classList.add('nogl'); }, visible() {} };
+ if (!window.THREE) return api;
+ const THREE = window.THREE;
+ let _s = 1;
+ const seedRng = s => { _s = s >>> 0 || 1; };
+ const rnd = () => { _s |= 0; _s = (_s + 0x6D2B79F5) | 0; let t = Math.imul(_s ^ (_s >>> 15), 1 | _s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+ const rr = (a, b) => a + rnd() * (b - a);
+ const ri = (a, b) => Math.floor(rr(a, b + 1));
+ const pick = arr => arr[Math.floor(rnd() * arr.length)];
+ const wpick = items => { let tot = 0; for (const it of items) tot += it.w; let x = rnd() * tot; for (const it of items) { x -= it.w; if (x <= 0) return it; } return items[items.length - 1]; };
+ const V = (x, y, z) => new THREE.Vector3(x, y, z);
+ const DIRS = [];
+ for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) { const n = Math.abs(x) + Math.abs(y) + Math.abs(z); if (n === 1 || n === 2) DIRS.push(V(x, y, z).normalize()); }
+ const AXES = [V(1,0,0), V(0,1,0), V(0,0,1)];
+ const CFG = { bundles: [2, 3], perBundle: [2, 4], shared: [1, 2], segs: [3, 6], len: [1, 2.5], right: 0.3, branchSegs: [1, 2], forks: 0.75, depth: 2, radius: 0.16, rmax: 10 };
+ const CELL = 0.5, CLEAR = 0.5;
+ let grid = new Map();
+ const key = (x, y, z) => x + "," + y + "," + z;
+ function addSamples(a, b, id) { const len = a.distanceTo(b), n = Math.max(1, Math.ceil(len / 0.2)); for (let i = 0; i <= n; i++) { const p = a.clone().lerp(b, i / n); const k = key(Math.floor(p.x / CELL), Math.floor(p.y / CELL), Math.floor(p.z / CELL)); if (!grid.has(k)) grid.set(k, []); grid.get(k).push({ p, id }); } }
+ function isFree(a, b, ignore, skipStart = 0.45) {
+  const len = a.distanceTo(b), n = Math.max(1, Math.ceil(len / 0.2));
+  for (let i = 0; i <= n; i++) { const t = i / n; if (t * len < skipStart) continue; const p = a.clone().lerp(b, t);
+   const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL), cz = Math.floor(p.z / CELL);
+   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { const cell = grid.get(key(cx + dx, cy + dy, cz + dz)); if (!cell) continue; for (const s of cell) if (!ignore.has(s.id) && s.p.distanceTo(p) < CLEAR) return false; } }
+  return true;
+ }
+ let nextId = 1;
+ function walk(start, dir, nSeg, id, cfg, opt = {}) {
+  const pts = [start.clone()]; let pos = start.clone(), d = dir.clone();
+  const ignore = new Set([id, ...(opt.ignore || [])]);
+  for (let s = 0; s < nSeg; s++) {
+   let cands;
+   if (s === 0 && !opt.turnFirst) cands = [{ d, w: 1 }];
+   else { const out = pos.length() > 0.6 ? pos.clone().normalize() : d; cands = [];
+    for (const nd of DIRS) { const c = nd.dot(d); if (!validTurn(d, nd)) continue; let w = c > 0.6 ? 1 : cfg.right; const o = nd.dot(out); w *= o < -0.3 ? 0.03 : 0.3 + Math.max(0, o) * 1.6; cands.push({ d: nd, w }); } }
+   let placed = false;
+   for (let tries = 0; tries < 8 && cands.length; tries++) {
+    const c = wpick(cands); const len = Math.round(rr(cfg.len[0], cfg.len[1]) * 2) / 2 * (opt.scale || 1); const end = pos.clone().addScaledVector(c.d, len);
+    if (end.length() < cfg.rmax && isFree(pos, end, ignore, s === 0 ? (opt.skipStart ?? 0.45) : 0.3)) { addSamples(pos, end, id); pos = end; d = c.d.clone(); pts.push(end.clone()); placed = true; break; }
+    cands.splice(cands.indexOf(c), 1);
+   }
+   if (!placed) break;
+  }
+  return { pts, dir: d };
+ }
+ const dedupe = pts => pts.filter((p, i) => i === 0 || p.distanceTo(pts[i - 1]) > 1e-4);
+
+ let renderer, scene, camera, root, inkMat, dotMat, bgUniform, stage, netGroup = null;
+ let W = 0.3;
+ function barFrame(d) { const ax = [Math.abs(d.x), Math.abs(d.y), Math.abs(d.z)]; const nz = ax.filter(x => x > 1e-6).length; let u;
+  if (nz === 1) u = ax[0] > 1e-6 ? V(0, 1, 0) : V(1, 0, 0); else u = ax[0] < 1e-6 ? V(1, 0, 0) : ax[1] < 1e-6 ? V(0, 1, 0) : V(0, 0, 1);
+  const v = d.clone().cross(u).normalize(); return { u, v }; }
+ function validTurn(d1, d2) { const c = d1.dot(d2); if (!((c > 0.6 && c < 0.8) || Math.abs(c) < 0.01)) return false; const n = d1.clone().cross(d2).normalize();
+  const inFrame = d => { const f = barFrame(d); return Math.abs(Math.abs(n.dot(f.u)) - 1) < 1e-4 || Math.abs(Math.abs(n.dot(f.v)) - 1) < 1e-4; }; return inFrame(d1) && inFrame(d2); }
+ const SQ = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+ function ring(d, p, n) { const { u, v } = barFrame(d), h = W / 2; return SQ.map(([a, b]) => { const off = u.clone().multiplyScalar(a * h).addScaledVector(v, b * h); return p.clone().add(off).addScaledVector(d, -off.dot(n) / d.dot(n)); }); }
+ function barGeometry(lines) {
+  const pos = []; const tri = (a, b, c) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z); const quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); };
+  for (const pts of lines) { const ds = []; for (let i = 1; i < pts.length; i++) ds.push(pts[i].clone().sub(pts[i - 1]).normalize());
+   for (let i = 0; i < ds.length; i++) { const d = ds[i]; const n0 = i === 0 ? d : ds[i - 1].clone().add(d).normalize(); const n1 = i === ds.length - 1 ? d : d.clone().add(ds[i + 1]).normalize();
+    const A = ring(d, pts[i], n0), B = ring(d, pts[i + 1], n1); for (let k = 0; k < 4; k++) { const k2 = (k + 1) % 4; quad(A[k], A[k2], B[k2], B[k]); }
+    if (i === 0) quad(A[0], A[1], A[2], A[3]); if (i === ds.length - 1) quad(B[0], B[1], B[2], B[3]); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); return g;
+ }
+ let barMesh = null, flow = null, flowOn = true, net = null;
+ const DENSITY = 22, SOFT = 0.35;
+ let growT = 1.6, retractT = 1.4, lifeT = 6, scatterAmt = 0.3, branchTarget = 22, evolving = true;
+ let spawnClock = 0;
+ function makeRoute(pts) { const segs = []; let cum = 0; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], d = pts[i].clone().sub(a), len = d.length(); d.normalize(); const { u, v } = barFrame(d); segs.push({ a, d, u, v, len, start: cum }); cum += len; } return { segs, len: cum }; }
+ const arcOf = (R, p) => { let best = 0, bd = Infinity; for (const g of R.segs) { const t = Math.min(g.len, Math.max(0, p.clone().sub(g.a).dot(g.d))); const dd = g.a.clone().addScaledVector(g.d, t).distanceTo(p); if (dd < bd) { bd = dd; best = g.start + t; } } return best; };
+ const pointAt = (R, s) => { let k = 0; while (k < R.segs.length - 1 && s > R.segs[k].start + R.segs[k].len) k++; const g = R.segs[k]; return g.a.clone().addScaledVector(g.d, Math.min(g.len, Math.max(0, s - g.start))); };
+ function removeSamples(id) { for (const [k, cell] of grid) { const kept = cell.filter(sm => sm.id !== id); if (kept.length) grid.set(k, kept); else grid.delete(k); } }
+ const easeGrow = x => { const y = 1 - x; return 1 - y * y * y + 0.04 * Math.sin(x * Math.PI * 2) * y; };
+ const easeBack = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+ let varyVal = 40; const BASE_SPEED = 1.0;
+ function buildPool(n) {
+  const P = { seg: new Uint16Array(n), s: new Float32Array(n), speed: new Float32Array(n), lane: new Int8Array(n), g: new Float32Array(n), ou: new Float32Array(n), ov: new Float32Array(n), rk: new Float32Array(n), mag: new Float32Array(n), sx: new Float32Array(n), sy: new Float32Array(n), sz: new Float32Array(n), sw: new Float32Array(n) };
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  const aSize = new Float32Array(n); for (let i = 0; i < n; i++) aSize[i] = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+  geo.setAttribute("aSize", new THREE.BufferAttribute(aSize, 1));
+  geo.setAttribute("aLife", new THREE.BufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage));
+  const pts = new THREE.Points(geo, dotMat); pts.visible = flowOn; pts.frustumCulled = false; netGroup.add(pts);
+  const free = []; for (let i = n - 1; i >= 0; i--) free.push(i);
+  flow = { P, n, geo, pts, owner: new Array(n).fill(null), free };
+ }
+ function speedOf(i) { const k = Math.pow(varyVal / 100, 1.2) * 1.3, P = flow.P; return P.lane[i] * BASE_SPEED * Math.exp(k * P.g[i]); }
+ function allocParticles(ln) {
+  const { P, owner, free } = flow, R = ln.R, want = Math.round(R.len * DENSITY); ln.parts = [];
+  for (let c = 0; c < want && free.length; c++) { const i = free.pop(); owner[i] = ln; ln.parts.push(i); P.s[i] = Math.random() * R.len;
+   const lane = Math.random() < 0.5 ? 1 : -1; P.lane[i] = lane; P.ou[i] = lane * (0.05 + Math.random() * 0.9); P.ov[i] = (Math.random() * 2 - 1) * 0.95;
+   P.g[i] = (Math.random() + Math.random() + Math.random() - 1.5) * 2; let k = 0; while (k < R.segs.length - 1 && R.segs[k].start + R.segs[k].len < P.s[i]) k++; P.seg[i] = k; P.rk[i] = Math.random();
+   const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r2 = Math.sqrt(1 - u * u); P.sx[i] = r2 * Math.cos(th); P.sy[i] = r2 * Math.sin(th); P.sz[i] = u;
+   P.mag[i] = 0.35 + Math.pow(Math.random(), 0.7) * 0.65; P.sw[i] = Math.random() * Math.PI * 2; P.speed[i] = speedOf(i); }
+ }
+ function freeParticles(ln) { const life = flow.geo.attributes.aLife.array; for (const i of ln.parts) { flow.owner[i] = null; flow.free.push(i); life[i] = 0; } ln.parts = []; }
+ function addLine(ln, initial) {
+  ln.pts = dedupe(ln.pts); const par = ln.parent != null ? net.lines.get(ln.parent) : null;
+  if (ln.pts.length < 2 || (ln.parent != null && !par)) { removeSamples(ln.id); return null; }
+  ln.R = makeRoute(ln.pts); ln.cS = arcOf(ln.R, ln.from); ln.half = Math.max(ln.cS, ln.R.len - ln.cS);
+  ln.reach = 0; ln.t = 0; ln.state = "wait"; ln.children = new Set(); ln.jit = 0.75 + Math.random() * 0.5;
+  ln.holdK = 0.35 + -Math.log(1 - Math.random() * 0.95) * 0.65 + (initial ? Math.random() * 0.8 : 0);
+  ln.delay = ln.gen === 0 ? Math.random() * 0.4 : 0.05 + Math.random() * 0.3;
+  if (par) { par.children.add(ln.id); ln.attach = Math.abs(arcOf(par.R, ln.from) - par.cS); }
+  net.lines.set(ln.id, ln); allocParticles(ln); return ln;
+ }
+ function kill(ln) { for (const c of [...ln.children]) { const ch = net.lines.get(c); if (ch) kill(ch); } freeParticles(ln); removeSamples(ln.id); const par = ln.parent != null ? net.lines.get(ln.parent) : null; if (par) par.children.delete(ln.id); net.lines.delete(ln.id); }
+ function requestRetract(ln) { if (ln.state === "leaving" || ln.state === "retract") return; ln.state = "leaving"; ln.t = 0; for (const c of [...ln.children]) { const ch = net.lines.get(c); if (!ch) continue; if (ch.state === "wait") kill(ch); else requestRetract(ch); } }
+ const go = (ln, st) => { ln.state = st; ln.t = 0; };
+ function evolve(dt) {
+  if (!net) return;
+  for (const ln of net.lines.values()) { ln.t += dt; const par = ln.parent != null ? net.lines.get(ln.parent) : null;
+   if (ln.state === "wait") { if (!par) { if (ln.t >= ln.delay) go(ln, "grow"); } else if (par.state === "leaving" || par.state === "retract") kill(ln); else if (par.state !== "wait" && par.reach >= ln.attach && ln.t >= ln.delay) go(ln, "grow"); }
+   else if (ln.state === "grow") { const dur = growT * ln.jit * (ln.gen === 0 ? 1.6 : 1); const x = dur <= 0.01 ? 1 : Math.min(1, ln.t / dur); ln.reach = (ln.half + SOFT) * easeGrow(x); if (x >= 1) { ln.reach = ln.half + SOFT; go(ln, "live"); } }
+   else if (ln.state === "live") { if (evolving && ln.gen > 0 && ln.t > lifeT * ln.holdK) requestRetract(ln); }
+   else if (ln.state === "leaving") { if (ln.children.size === 0) { ln.r0 = ln.reach; go(ln, "retract"); } }
+   else if (ln.state === "retract") { const dur = retractT * ln.jit; const x = dur <= 0.01 ? 1 : Math.min(1, ln.t / dur); ln.reach = ln.r0 * (1 - easeBack(x)); if (x >= 1) kill(ln); } }
+  if (!evolving) return;
+  spawnClock -= dt; if (spawnClock > 0) return; spawnClock = 0.08 + Math.random() * 0.22;
+  // keep about three quarters of the rows written: an empty row gets a new line, typed in from the left
+  const used = new Set(); for (const ln of net.lines.values()) used.add(ln.row);
+  const free = net.rows.filter(r => !used.has(r.i));
+  if (net.rows.length - free.length < net.rows.length * 0.78 && free.length) fillRow(free[Math.floor(Math.random() * free.length)], false);
+ }
+ function stepFlow(dt) {
+  if (!flow) return; const { P, n, geo, owner } = flow, pos = geo.attributes.position.array, life = geo.attributes.aLife.array, h = W / 2;
+  for (let i = 0; i < n; i++) { const ln = owner[i]; if (!ln) { life[i] = 0; continue; } const R = ln.R;
+   let s = P.s[i] + P.speed[i] * dt; if (s > R.len) { s -= R.len; P.seg[i] = 0; } else if (s < 0) { s += R.len; P.seg[i] = R.segs.length - 1; } P.s[i] = s;
+   let k = P.seg[i]; while (k < R.segs.length - 1 && s > R.segs[k].start + R.segs[k].len) k++; while (k > 0 && s < R.segs[k].start) k--; P.seg[i] = k;
+   const g = R.segs[k], t = s - g.start, ou = P.ou[i] * h, ov = P.ov[i] * h;
+   let x = g.a.x + g.d.x * t + g.u.x * ou + g.v.x * ov, y = g.a.y + g.d.y * t + g.u.y * ou + g.v.y * ov, z = g.a.z + g.d.z * t + g.u.z * ou + g.v.z * ov;
+   const inside = ln.reach - Math.abs(s - ln.cS) - P.rk[i] * 0.2;
+   let L = inside <= 0 ? 0 : inside >= SOFT ? 1 : (inside / SOFT) * (inside / SOFT) * (3 - 2 * inside / SOFT);
+   if (ln.state === "grow" && inside > 0) L *= 1 + 0.7 * Math.exp(-Math.pow((inside - SOFT * 0.5) / 0.22, 2));
+   life[i] = L;
+   if (L > 0 && L < 1 && scatterAmt > 0) { const m = 1 - Math.min(1, L); const amp = scatterAmt * 0.9 * P.mag[i] * m * m; const c = Math.sin(P.sw[i] + m * 4.0) * 0.35 * amp; x += P.sx[i] * amp + P.sy[i] * c; y += P.sy[i] * amp + P.sz[i] * c; z += P.sz[i] * amp + P.sx[i] * c; }
+   pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
+  geo.attributes.position.needsUpdate = true; geo.attributes.aLife.needsUpdate = true;
+ }
+ function cutLine(ln) { const R = ln.R, a = Math.max(0, ln.cS - ln.reach), b = Math.min(R.len, ln.cS + ln.reach); if (b - a < 0.02) return null; const out = [pointAt(R, a)]; for (const g of R.segs) if (g.start > a + 1e-4 && g.start < b - 1e-4) out.push(g.a.clone()); out.push(pointAt(R, b)); return dedupe(out); }
+ function liveBars() { if (!net || !barMesh) return; const polys = []; for (const ln of net.lines.values()) { if (ln.reach <= 0) continue; const c = cutLine(ln); if (c && c.length > 1) polys.push(c); } barMesh.geometry.dispose(); barMesh.geometry = barGeometry(polys); }
+ function applySpeeds() { if (!flow) return; for (let i = 0; i < flow.n; i++) if (flow.owner[i]) flow.P.speed[i] = speedOf(i); }
+ let lineVal = 55, dotVal = 22, sizeVaryVal = 0;
+ const lineWidth = v => 0.06 + v / 100 * 0.44;
+ const dotSize = v => 0.05 + Math.pow(v / 100, 1.5) * 10;
+ function applyWeight() { W = lineWidth(lineVal); dotMat.uniforms.size.value = dotSize(dotVal) * renderer.getPixelRatio(); dotMat.uniforms.vary.value = Math.pow(sizeVaryVal / 100, 1.1) * 1.1; if (flow && flowOn) stepFlow(0); else liveBars(); }
+ let netBox = null, fitR = 10, focusPt = 25;
+ // the network as a file of code: rows of tokens, indented in blocks, typed in and erased again
+ const ROWS = 34, ROWH = 0.42, CW = 17, IND = 0.85;
+ // the buttons stay clear: no token is placed where it would cross them on screen
+ const _p = new THREE.Vector3();
+ function textRects() {
+  const st = stage.getBoundingClientRect(), pad = 20;
+  return (innerWidth <= 620 ? ['tagline', 'sub', 'cta'] : ['cta']).map(id => document.getElementById(id)).filter(Boolean).map(el => {
+   const r = el.getBoundingClientRect(); if (!r.width || !r.height) return null;
+   return { l: r.left - st.left - pad, r: r.right - st.left + pad, t: r.top - st.top - pad, b: r.bottom - st.top + pad };
+  }).filter(Boolean);
+ }
+ let rects = [];
+ function toScreen(x, y, z) {
+  _p.set(x, y, z); netGroup.localToWorld(_p); _p.project(camera);
+  return { x: (_p.x + 1) / 2 * stage.clientWidth, y: (1 - _p.y) / 2 * stage.clientHeight };
+ }
+ function hitsText(x0, x1, y, z) {
+  if (!rects.length) return false;
+  const a = toScreen(x0, y, z), b = toScreen(x1, y, z), half = 8;
+  const l = Math.min(a.x, b.x), r = Math.max(a.x, b.x), t = Math.min(a.y, b.y) - half, bt = Math.max(a.y, b.y) + half;
+  return rects.some(q => l < q.r && r > q.l && t < q.b && bt > q.t);
+ }
+ function clearText() {
+  if (!net || !camera) return;
+  rects = textRects(); netGroup.updateMatrixWorld(true);
+  for (const ln of [...net.lines.values()]) { const p0 = ln.pts[0], p1 = ln.pts[ln.pts.length - 1]; if (hitsText(p0.x, p1.x, p0.y, p0.z)) kill(ln); }
+ }
+ function fillRow(r, initial) {
+  const n = 1 + Math.floor(rnd() * (r.indent > 2 ? 3 : 4)), hold = 0.35 + -Math.log(1 - rnd() * 0.95) * 0.65 + (initial ? rnd() * 0.8 : 0);
+  let x = -CW / 2 + r.indent * IND, k = 0;
+  for (; k < n; k++) {
+   const len = Math.round(rr(0.3, k === 0 ? 2.6 : 3.4) / 0.15) * 0.15;
+   if (x + len > CW / 2 || hitsText(x, x + len, r.y, r.z)) break;   // a line of code ends before it reaches the buttons
+   const a = V(x, r.y, r.z), id = nextId++;
+   const ln = addLine({ id, pts: [a, V(x + len, r.y, r.z)], gen: 1, from: a.clone(), parent: null, row: r.i }, initial);
+   if (ln) { ln.delay = (initial ? r.i * 0.07 : 0) + k * 0.22 + rnd() * 0.05; ln.holdK = hold + k * 0.05; ln.jit = 0.8 + len * 0.12; }
+   x += len + rr(0.16, 0.34);
+  }
+ }
+ function generate(seed) {
+  seedRng(seed); grid = new Map(); nextId = 1;
+  if (netGroup) { netGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); root.remove(netGroup); }
+  netGroup = new THREE.Group(); root.add(netGroup);
+  net = { cfg: CFG, lines: new Map(), trunks: [], rows: [] };
+  let indent = 0, z = 0;
+  for (let i = 0; i < ROWS; i++) {
+   const step = rnd(); indent = Math.max(0, Math.min(5, indent + (step < 0.22 ? 1 : step < 0.42 ? -1 : 0)));
+   if (indent === 0 && rnd() < 0.3) z = rr(-0.5, 0.5);          // a new block sits at its own depth
+   net.rows.push({ i, y: (ROWS / 2 - i) * ROWH, z: z + indent * 0.12, indent });
+  }
+  netBox = new THREE.Box3(V(-CW / 2 - 0.3, -ROWS * ROWH / 2 - 0.3, -1.6), V(CW / 2 + 0.3, ROWS * ROWH / 2 + 0.3, 1.6));
+  buildPool(Math.round(ROWS * CW * 0.62 * DENSITY * 1.4) + 1500);
+  { const sp = netBox.getBoundingSphere(new THREE.Sphere()); netGroup.position.copy(sp.center).negate(); fitR = sp.radius * 0.82; resize(); rects = textRects(); netGroup.updateMatrixWorld(true); }
+  for (const r of net.rows) if (rnd() < 0.8) fillRow(r, true);
+  spawnClock = growT * 1.5;
+  barMesh = new THREE.Mesh(barGeometry([]), inkMat); barMesh.visible = !flowOn; netGroup.add(barMesh);
+  stepFlow(0);
+  const sphere = netBox.getBoundingSphere(new THREE.Sphere()); netGroup.position.copy(sphere.center).negate(); fitR = sphere.radius * 0.82; resize();
+ }
+ function spawnBranch(parent, depth, out) {
+  const cfg = net.cfg; const runs = [];
+  for (let i = 1; i < parent.pts.length; i++) { const a = parent.pts[i - 1], b = parent.pts[i]; if (a.distanceTo(b) >= 1.5 && a.clone().add(b).multiplyScalar(0.5).length() > 1.5) runs.push(i); }
+  if (!runs.length) return null;
+  const i = pick(runs), a = parent.pts[i - 1], b = parent.pts[i]; const len = a.distanceTo(b), din = b.clone().sub(a).normalize();
+  const along = 0.75 + Math.round(rnd() * (len - 1.5) * 2) / 2; const v = a.clone().addScaledVector(din, along); const outv = v.clone().normalize();
+  const cands = DIRS.filter(d => d.dot(din) > -0.01 && validTurn(din, d)).map(d => ({ d, w: (d.dot(din) > 0.6 ? 1 : 0.5) * (0.15 + Math.max(0, d.dot(outv))) }));
+  if (!cands.length) return null;
+  const id = nextId++; const w = walk(v, wpick(cands).d, ri(cfg.branchSegs[0], cfg.branchSegs[1]), id, cfg, { ignore: [parent.id], skipStart: 0.6, scale: depth > 1 ? 0.7 : 1 });
+  if (w.pts.length < 2) { removeSamples(id); return null; }
+  const ln = { id, pts: w.pts, gen: depth, from: v.clone(), parent: parent.id }; out.push(ln);
+  if (rnd() < cfg.forks) forkBranch(ln, w.dir, out); return ln;
+ }
+ function forkBranch(ln, d, out) {
+  const tip = ln.pts[ln.pts.length - 1]; const arms = DIRS.filter(nd => { const c = nd.dot(d); return c > 0.6 && c < 0.8; });
+  for (let tries = 0; tries < 6; tries++) { const a = pick(arms); const b = arms.find(x => Math.abs(x.dot(a)) < 0.01 && x.clone().add(a).normalize().dot(d) > 0.99);
+   if (!b || !validTurn(a.clone().negate(), b)) continue; const L1 = rr(0.8, 1.3); const e1 = tip.clone().addScaledVector(a, L1), e2 = tip.clone().addScaledVector(b, L1);
+   if (isFree(tip, e1, new Set([ln.id]), 0.4) && isFree(tip, e2, new Set([ln.id]), 0.4)) { const id = nextId++; addSamples(tip, e1, id); addSamples(tip, e2, id); out.push({ id, pts: [e1, tip.clone(), e2], fork: true, gen: ln.gen + 1, from: tip.clone(), parent: ln.id }); return; } }
+ }
+ // depth of field
+ const DOF_TAPS = 96, TILE = 8, DIL = 9;
+ let postCam, tileMat, dilMat, postMat, quad, postScene, shared, rt = null, tileRT = null, dilRT = null, dofAmount = 45, focusRange0 = 1;
+ const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+ const COMMON = `#include <packing>
+  uniform sampler2D tDepth; uniform float cNear, cFar, focusNear, focusRange;
+  float cocN(float d) { float dist = -orthographicDepthToViewZ(d, cNear, cFar); return pow(clamp(abs(dist - focusNear) / focusRange, 0.0, 1.0), 1.3); }`;
+ function setupDof() {
+  postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  shared = { tDepth: { value: null }, cNear: { value: 0.1 }, cFar: { value: 100 }, focusNear: { value: 0 }, focusRange: { value: 1 } };
+  tileMat = new THREE.ShaderMaterial({ uniforms: { ...shared, srcRes: { value: new THREE.Vector2(1, 1) } }, vertexShader: VS, depthTest: false, depthWrite: false,
+   fragmentShader: COMMON + `uniform vec2 srcRes; varying vec2 vUv; void main() { float m = 0.0; for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) { float d = texture2D(tDepth, vUv + (vec2(float(x), float(y)) - 1.5) * 2.0 / srcRes).x; if (d < 0.9999) m = max(m, cocN(d)); } gl_FragColor = vec4(m, 0.0, 0.0, 1.0); }` });
+  dilMat = new THREE.ShaderMaterial({ uniforms: { tTile: { value: null }, tileRes: { value: new THREE.Vector2(1, 1) } }, vertexShader: VS, depthTest: false, depthWrite: false,
+   fragmentShader: `uniform sampler2D tTile; uniform vec2 tileRes; varying vec2 vUv; void main() { float m = 0.0; for (int y = -${DIL}; y <= ${DIL}; y++) for (int x = -${DIL}; x <= ${DIL}; x++) m = max(m, texture2D(tTile, vUv + vec2(float(x), float(y)) / tileRes).r); gl_FragColor = vec4(m, 0.0, 0.0, 1.0); }` });
+  postMat = new THREE.ShaderMaterial({ uniforms: { ...shared, tColor: { value: null }, tDil: { value: null }, res: { value: new THREE.Vector2(1, 1) }, maxR: { value: 0 }, bg: bgUniform }, vertexShader: VS, depthTest: false, depthWrite: false,
+   fragmentShader: COMMON + `uniform sampler2D tColor; uniform sampler2D tDil; uniform vec2 res; uniform float maxR; uniform vec3 bg; varying vec2 vUv;
+    void main() { vec4 center = texture2D(tColor, vUv); float d0 = texture2D(tDepth, vUv).x; bool obj0 = d0 < 0.9999; float c0 = obj0 ? cocN(d0) * maxR : 0.0;
+     float R = max(c0, texture2D(tDil, vUv).r * maxR); if (R < 1.0 || (obj0 && c0 < 1.5)) { gl_FragColor = center; return; }
+     float rot = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853; vec3 acc = vec3(0.0); float a = 0.0, csum = 0.0;
+     for (int i = 0; i < ${DOF_TAPS}; i++) { float fi = float(i) + 0.5; float u = fi / ${DOF_TAPS}.0; float r = u * R; float ang = fi * 2.39996323 + rot; vec2 uv = vUv + vec2(cos(ang), sin(ang)) * r / res;
+      float d = texture2D(tDepth, uv).x; if (d >= 0.9999) continue; float cs = max(cocN(d) * maxR, 1.0); if (r > cs + 0.5) continue; float w = 2.0 * u * R * R / (${DOF_TAPS}.0 * cs * cs);
+      acc += texture2D(tColor, uv).rgb * w; a += w; csum += cs * w; }
+     float avgCs = a > 0.0 ? csum / a : 0.0; vec3 base = obj0 ? bg : mix(center.rgb, bg, smoothstep(1.5, 4.0, avgCs)); vec3 objC = a > 0.0 ? acc / a : base;
+     gl_FragColor = vec4(mix(base, objC, min(a, 1.0)), 1.0); }` });
+  for (const m of [tileMat, postMat]) for (const k of Object.keys(shared)) m.uniforms[k] = shared[k];
+  quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat); postScene = new THREE.Scene(); postScene.add(quad);
+ }
+ const pass = (mat, target) => { quad.material = mat; renderer.setRenderTarget(target); renderer.render(postScene, postCam); };
+ function sizeTarget() {
+  const v = renderer.getDrawingBufferSize(new THREE.Vector2()); if (rt && rt.width === v.x && rt.height === v.y) return;
+  [rt, tileRT, dilRT].forEach(t => { if (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); } });
+  const dt = new THREE.DepthTexture(v.x, v.y); dt.type = THREE.UnsignedIntType;
+  rt = new THREE.WebGLRenderTarget(v.x, v.y, { depthTexture: dt, samples: renderer.capabilities.isWebGL2 ? 4 : 0 });
+  const tw = Math.ceil(v.x / TILE), th = Math.ceil(v.y / TILE); const small = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+  tileRT = new THREE.WebGLRenderTarget(tw, th, small); dilRT = new THREE.WebGLRenderTarget(tw, th, small);
+  shared.tDepth.value = dt; tileMat.uniforms.srcRes.value.copy(v); dilMat.uniforms.tTile.value = tileRT.texture; dilMat.uniforms.tileRes.value.set(tw, th);
+  postMat.uniforms.tColor.value = rt.texture; postMat.uniforms.tDil.value = dilRT.texture; postMat.uniforms.res.value.copy(v);
+ }
+ function updateDof() { postMat.uniforms.maxR.value = Math.min((dofAmount / 100) * 64 * renderer.getPixelRatio(), DIL * TILE); }
+ function renderFrame() { if (dofAmount <= 0) { renderer.setRenderTarget(null); renderer.render(scene, camera); return; } renderer.setRenderTarget(rt); renderer.render(scene, camera); pass(tileMat, tileRT); pass(dilMat, dilRT); pass(postMat, null); }
+ function resize() {
+  if (!netBox) return; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); const aspect = w / h;
+  // a little smaller than the original framing, offset right, so the network sits beside the tagline rather than under the index
+  const z = w > 900 ? 0.6 : 0.72;
+  const halfH = (aspect < 1 ? fitR / aspect : fitR) * z, halfW = halfH * aspect;
+  // narrow screens: keep the start of each line in view; phones: lines start near the left edge
+  const shift = w <= 620 ? halfW * 1.22 - CW / 2 : w > 900 ? 0 : -Math.max(0, CW / 2 + 0.5 - halfW);
+  camera.left = -halfW + shift; camera.right = halfW + shift; camera.top = halfH; camera.bottom = -halfH;
+  const D = fitR * 4; camera.position.set(0, 0, D); camera.near = 0.1; camera.far = D + fitR * 4; camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+  scene.fog.near = D - fitR * 0.3; scene.fog.far = D + fitR * 3.2; shared.cNear.value = camera.near; shared.cFar.value = camera.far;
+  focusRange0 = fitR; updateFocus(); sizeTarget(); updateDof();
+ }
+ const _v = new THREE.Vector3();
+ function updateFocus() {
+  if (!netBox) return; let zmin = Infinity, zmax = -Infinity;
+  for (let i = 0; i < 8; i++) { _v.set(i & 1 ? netBox.max.x : netBox.min.x, i & 2 ? netBox.max.y : netBox.min.y, i & 4 ? netBox.max.z : netBox.min.z); netGroup.localToWorld(_v); zmin = Math.min(zmin, _v.z); zmax = Math.max(zmax, _v.z); }
+  const front = camera.position.z - zmax, back = camera.position.z - zmin, depth = back - front; const f = focusPt / 100;
+  shared.focusNear.value = front + depth * (0.08 + f * 0.84); shared.focusRange.value = Math.max(depth * 0.55, focusRange0 * 0.3);
+ }
+ // rest on square-on views, tip 90 degrees between them
+ const CUBE = [];
+ const nearestCube = q => { let best = CUBE[0], bd = Infinity; for (const c of CUBE) { const d = 1 - Math.abs(q.dot(c)); if (d < bd) { bd = d; best = c; } } return best.clone(); };
+ const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+ const HOLD = 2.6, TURN = 2.4, SNAP = 0.7;
+ let anim = { phase: "hold", t: 0 }, swayT = 0, lastAxis = null, spin = true, onScreen = true, running = false, clock = null;
+ function startTurn() { const axes = [V(1,0,0), V(0,1,0)].filter(a => !lastAxis || !a.equals(lastAxis) || Math.random() < 0.3); const axis = axes[Math.floor(Math.random() * axes.length)]; lastAxis = axis;
+  const from = nearestCube(root.quaternion); const to = new THREE.Quaternion().setFromAxisAngle(axis, (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2).multiply(from); anim = { phase: "turn", t: 0, from, to, dur: TURN }; }
+ function tick() {
+  if (!onScreen) { running = false; return; }
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (anim.phase === "turn") { anim.t += dt; const x = Math.min(1, anim.t / anim.dur); root.quaternion.slerpQuaternions(anim.from, anim.to, ease(x)); if (x >= 1) { root.quaternion.copy(anim.to); anim = { phase: "hold", t: 0 }; } }
+  else if (anim.phase === "hold" && spin && netGroup) { swayT += dt; netGroup.rotation.set(Math.sin(swayT * 0.11) * 0.12, Math.sin(swayT * 0.07) * 0.38, 0); }
+  updateFocus(); evolve(dt); if (flowOn) stepFlow(dt); else liveBars(); renderFrame();
+  requestAnimationFrame(tick);
+ }
+ function wake() { if (running || !onScreen || !renderer) return; running = true; clock.getDelta(); requestAnimationFrame(tick); }
+
+ function init(el, M, Lb) {
+  stage = el;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (_) { document.body.classList.add('nogl'); return; }
+  if (!renderer.getContext()) { document.body.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  stage.appendChild(renderer.domElement);
+  scene = new THREE.Scene(); camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
+  root = new THREE.Group(); scene.add(root);
+  const cs = getComputedStyle(document.documentElement);
+  const bg = new THREE.Color(cs.getPropertyValue('--stage').trim() || '#F3F1ED'), ink = new THREE.Color(cs.getPropertyValue('--ink').trim() || '#151515');
+  inkMat = new THREE.MeshBasicMaterial({ color: ink, side: THREE.DoubleSide });
+  scene.fog = new THREE.Fog(bg, 10, 60); renderer.setClearColor(bg, 1);
+  bgUniform = { value: bg.clone() };
+  dotMat = new THREE.ShaderMaterial({
+   uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { color: { value: ink.clone() }, size: { value: 3 }, vary: { value: 0 } }]), fog: true, transparent: true,
+   vertexShader: `attribute float aSize; attribute float aLife; uniform float size; uniform float vary; varying float vAlpha;
+    #include <fog_pars_vertex>
+    void main() { vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition; float px = size * exp(vary * aSize) * aLife; gl_PointSize = max(1.0, px); if (aLife <= 0.001) gl_PointSize = 0.0; vAlpha = min(1.0, px);
+    #include <fog_vertex>
+    }`,
+   fragmentShader: `uniform vec3 color; varying float vAlpha;
+    #include <fog_pars_fragment>
+    void main() { vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; gl_FragColor = vec4(color, vAlpha);
+    #include <fog_fragment>
+    }` });
+  setupDof();
+  {
+   const perms = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+   for (const p of perms) for (let sx = -1; sx <= 1; sx += 2) for (let sy = -1; sy <= 1; sy += 2) for (let sz = -1; sz <= 1; sz += 2) {
+    const cols = [V(0,0,0), V(0,0,0), V(0,0,0)]; cols[0].setComponent(p[0], sx); cols[1].setComponent(p[1], sy); cols[2].setComponent(p[2], sz);
+    const m = new THREE.Matrix4().makeBasis(cols[0], cols[1], cols[2]); if (m.determinant() > 0) CUBE.push(new THREE.Quaternion().setFromRotationMatrix(m)); }
+  }
+  root.quaternion.copy(CUBE.find(c => Math.abs(c.w) > 0.999) || CUBE[0]);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  spin = !reduce; if (reduce) evolving = false;
+
+  // no dials: the loop runs on the defaults from content.json
+  const D = Object.assign({ weight: 22, svary: 0, vary: 40, focus: 25, branches: 22, tin: 16, tout: 14, scatter: 30, life: 60, dof: 45 }, M.defaults || {});
+  const seed = +M.seed || 421;
+  dotVal = +D.weight; sizeVaryVal = +D.svary; varyVal = +D.vary; focusPt = +D.focus; branchTarget = +D.branches;
+  growT = D.tin / 10; retractT = D.tout / 10; scatterAmt = D.scatter / 100; lifeT = D.life / 10; dofAmount = +D.dof;
+  // drag to turn; on release it settles to the nearest square-on view
+  const cv = renderer.domElement; let drag = null;
+  cv.addEventListener('pointerdown', e => { if (e.button !== 0 || drag) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; anim = { phase: 'drag', t: 0 }; });
+  addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; const k = 0.009;
+   root.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0), dx * k).multiply(new THREE.Quaternion().setFromAxisAngle(V(1,0,0), dy * k))).normalize(); });
+  const endDrag = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; anim = { phase: 'turn', t: 0, from: root.quaternion.clone(), to: nearestCube(root.quaternion), dur: SNAP }; };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+
+  addEventListener('resize', () => { resize(); clearTimeout(window._ct); window._ct = setTimeout(clearText, 120); });
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(clearText, 300));
+  new ResizeObserver(resize).observe(stage);
+  generate(seed * 7919 + 13);
+  applyWeight(); updateDof();
+  clock = new THREE.Clock();
+  const vis = new IntersectionObserver(es => { onScreen = es[0].isIntersecting && !document.hidden && !$('sheet').classList.contains('on'); if (onScreen) wake(); });
+  vis.observe(stage);
+  document.addEventListener('visibilitychange', () => { onScreen = !document.hidden && stage.getBoundingClientRect().bottom > 0 && !$('sheet').classList.contains('on'); wake(); });
+  api.visible = on => { onScreen = on && stage.getBoundingClientRect().bottom > 0; wake(); };
+  wake();
+ }
+ api.init = init;
+ return api;
+})();
+}
+</script>
+</body>
+</html>
