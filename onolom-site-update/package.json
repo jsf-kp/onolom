@@ -1,0 +1,17 @@
+{
+  "name": "onolom-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ONO LOM: public site with password-protected case work.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.js artifact"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  }
+}
